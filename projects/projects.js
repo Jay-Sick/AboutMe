@@ -137,6 +137,50 @@ window.PROJECTS_DATA = [
     ]
   },
   {
+    "id": "doe-cyberforce-governors-state",
+    "title": "U.S. Department of Energy (DOE) CyberForce Competition",
+    "subtitle": "Critical Infrastructure Defense, Incident Response, and System Hardening",
+    "categories": [
+      "Networking",
+      "Security",
+      "AWS"
+    ],
+    "date": "November 2026",
+    "startDate": "2026-11",
+    "status": "Completed",
+    "featured": false,
+    "stats": "DOE CyberForce \u2022 Critical Infrastructure \u2022 Blue Team",
+    "primaryLink": null,
+    "tags": [
+      "DOE CyberForce",
+      "Critical Infrastructure",
+      "Blue Team",
+      "Incident Response",
+      "System Hardening",
+      "Network Security",
+      "Access Control",
+      "Threat Mitigation"
+    ],
+    "summary": "Participated in the U.S. Department of Energy (DOE) CyberForce Competition representing Governors State University, defending simulated energy and critical infrastructure environments against simulated threats. Focused on hardening systems, securing network services, maintaining operational availability, and responding to incidents under competition conditions.",
+    "highlights": [
+      "Represented Governors State University in the U.S. Department of Energy (DOE) CyberForce Competition.",
+      "Hardened operating systems and services to reduce exposure and protect critical infrastructure workloads.",
+      "Monitored system health and service availability while responding to simulated security events and disruptions.",
+      "Applied access controls and configuration changes to mitigate vulnerabilities without disrupting core operations.",
+      "Coordinated with teammates to triage issues, document actions, and balance security controls with operational uptime."
+    ],
+    "techSpecs": {
+      "Competition": "U.S. Department of Energy (DOE) CyberForce Competition",
+      "Institution": "Governors State University",
+      "Role": "Blue Team / Infrastructure Defense",
+      "Primary Focus": "Critical Infrastructure Defense and System Hardening",
+      "Core Skills": "Incident Response, System Hardening, Service Availability"
+    },
+    "images": [
+      "projects/images/cbrforce261.jpg"
+    ]
+  },
+  {
     "id": "openclaw-github-pages-portfolio",
     "title": "AI-Assisted Website Development & GitHub Pages Deployment",
     "subtitle": "Building, deploying, and a custom-domain website with OpenClaw and GitHub Pages",
