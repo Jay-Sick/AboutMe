@@ -370,6 +370,24 @@ function getProjectCategories(project) {
   return ["General"];
 }
 
+function openProjectFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const hashId = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : "";
+  const targetId = params.get("project") || hashId;
+
+  if (!targetId || !Array.isArray(allProjects) || allProjects.length === 0) return;
+
+  const project = allProjects.find(p => p.id === targetId);
+  if (!project) return;
+
+  const card = document.querySelector(`.project-card[data-id="${targetId}"]`);
+  if (card) {
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  openProjectModal(project);
+}
+
 async function initProjects() {
   const container = document.getElementById("projects-container");
   const featuredContainer = document.getElementById("featured-projects-container");
@@ -384,6 +402,7 @@ async function initProjects() {
       if (container) {
         setupDynamicCategories(allProjects);
         renderProjectsList(allProjects);
+        openProjectFromUrl();
         setupProjectSearch();
       }
       if (featuredContainer) {
@@ -437,6 +456,7 @@ async function initProjects() {
         if (container) {
           setupDynamicCategories(allProjects);
           renderProjectsList(allProjects);
+          openProjectFromUrl();
           setupProjectSearch();
         }
         if (featuredContainer) {
@@ -742,6 +762,13 @@ window.closeProjectModal = function() {
   const modal = document.getElementById("project-modal");
   if (modal) modal.classList.remove("active");
   document.body.classList.remove("modal-open");
+
+  const url = new URL(window.location.href);
+  if (url.hash || url.searchParams.has("project")) {
+    url.hash = "";
+    url.searchParams.delete("project");
+    window.history.replaceState(null, "", url.pathname + url.search);
+  }
 };
 
 function initModalBackdropClose() {

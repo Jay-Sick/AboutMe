@@ -1,0 +1,46 @@
+{
+  "id": "poland-cameras-vip-routing-discord-bot",
+  "title": "Reolink VIP Ping Routing & Discord Remote Reboot Bot",
+  "subtitle": "AI-assisted local VIP ping routing and a systemd-managed Discord bot for remote camera recovery",
+  "categories": [
+    "Networking",
+    "Automation",
+    "AI"
+  ],
+  "date": "November 2026",
+  "startDate": "2026-11",
+  "status": "Live Production",
+  "stats": "AI-Assisted • Debian • route_localnet • systemd",
+  "tags": [
+    "AI-Assisted Development",
+    "Debian",
+    "Linux",
+    "iptables",
+    "route_localnet",
+    "arp-scan",
+    "Reolink",
+    "CGI API",
+    "Python",
+    "Discord Bot",
+    "systemd",
+    "Automation"
+  ],
+  "summary": "Built with AI assistance to add internal VIP ping routing and a Discord remote reboot bot so Reolink cameras in Poland can be pinged internally and restarted remotely when they intermittently stop working in the Reolink app.",
+  "highlights": [
+    "Built with AI assistance to solve intermittent Reolink app camera drops by enabling host-originated internal ping routing and one-click Discord reboots.",
+    "Configured a virtual anchor interface, persistent route_localnet kernel routing, and arp-scan-driven iptables DNAT and MASQUERADE rules on a recurring timer so internal pings and local requests reach the cameras.",
+    "Implemented two-step HTTPS CGI token authentication (Login JSON payload followed by token-based Reboot) to avoid inline URL encoding problems and firmware blocks on sensitive commands, while handling self-signed camera certificates.",
+    "Kept the Discord bot non-blocking with asyncio.to_thread() and asyncio.gather(), paired with a persistent button UI (!addtochannel), 60-second per-camera cooldowns, and auto-deleting ephemeral status messages.",
+    "Configured Discord app intents and permissions and ran the bot in a virtual environment as a non-root systemd service with network startup ordering and automatic crash recovery."
+  ], 
+  "techSpecs": {
+    "Development Workflow": "AI-Assisted Scripting & Networking Configuration",
+    "Host & Service": "Debian, systemd service",
+    "Routing & NAT": "Virtual anchor interface, route_localnet, iptables DNAT/MASQUERADE, arp-scan",
+    "Bot & API": "Python, Discord, requests, asyncio, Reolink CGI API (HTTPS)"
+  },
+  "images": [
+    "projects/images/botdiscordpoland.png",
+    "projects/images/reoservice.png"
+  ]
+}
