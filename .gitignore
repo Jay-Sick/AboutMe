@@ -1,0 +1,5 @@
+# Individual project source files stay on my computer only
+projects/*.json
+
+# ...but always upload the generated file the site reads
+!projects/projects.json
