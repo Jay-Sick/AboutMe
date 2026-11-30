@@ -149,6 +149,10 @@ window.PROJECTS_DATA = [
     "startDate": "2026-11",
     "status": "Live Production",
     "stats": "AI-Assisted \u2022 Debian \u2022 route_localnet \u2022 systemd",
+    "primaryLink": {
+      "label": "View Original Project \u2197",
+      "url": "projects.html#poland-cctv-nat-proxy"
+    },
     "tags": [
       "AI-Assisted Development",
       "Debian",
@@ -465,7 +469,7 @@ window.PROJECTS_DATA = [
       "Core Capabilities": "2.5G Routing, Stateful Firewall, NAT, OpenVPN Server"
     },
     "images": [
-      "projects/images/pfsense1.jpg"
+      "projects/images/pfsense1.png"
     ]
   },
   {

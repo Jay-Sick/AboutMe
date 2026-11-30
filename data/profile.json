@@ -2,6 +2,9 @@
   "name": "Jacek Szewczyk",
   "title": "IT Professional",
   "location": "Chicago, Illinois",
+  "email": "jacek@notatestlol.com",
+  "linkedin": "https://www.linkedin.com/in/jacek-szewczyk/",
+  "github": "https://github.com/Jay-Sick",
   "educationSummary": "Governors State University & Moraine Valley Community College",
   "focus": "Network Administration, Cybersecurity, Virtualization.",
   "runningServices": [

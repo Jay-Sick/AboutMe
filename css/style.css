@@ -369,16 +369,6 @@ a:hover {
 }
 
 /* Terminal Console Box */
-.terminal-window {
-  background: #070a0f;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 229, 255, 0.08);
-  overflow: hidden;
-  font-family: var(--font-mono);
-  max-width: 100%;
-}
-
 .terminal-header {
   background: #0d121a;
   padding: 8px 12px;
@@ -591,10 +581,31 @@ a:hover {
 
 /* Certifications Showcase */
 .certs-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;   /* centers any leftover cards in the last row */
   gap: 1.25rem;
   margin-top: 1.25rem;
+}
+
+/* 3 per row on desktop */
+.certs-grid .cert-card {
+  flex: 0 1 calc((100% - 2 * 1.25rem) / 3);
+  min-width: 0;
+}
+
+/* 2 per row on tablets */
+@media (max-width: 960px) {
+  .certs-grid .cert-card {
+    flex-basis: calc((100% - 1.25rem) / 2);
+  }
+}
+
+/* 1 per row on phones */
+@media (max-width: 640px) {
+  .certs-grid .cert-card {
+    flex-basis: 100%;
+  }
 }
 
 .cert-card {
@@ -616,8 +627,10 @@ a:hover {
 }
 
 .cert-icon {
-  width: 44px;
+  min-width: 44px;
+  width: auto;
   height: 44px;
+  padding: 0 8px;
   border-radius: var(--radius-sm);
   background: rgba(0, 229, 255, 0.1);
   border: 1px solid rgba(0, 229, 255, 0.3);
@@ -629,6 +642,7 @@ a:hover {
   font-size: 0.85rem;
   color: var(--accent-cyan);
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .cert-info h4 {
@@ -1004,22 +1018,6 @@ footer {
   flex-wrap: wrap;
 }
 
-.pinned-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: #090c10;
-  background: var(--accent-amber);
-  padding: 2px 7px;
-  border-radius: 3px;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  box-shadow: 0 0 8px rgba(255, 183, 3, 0.4);
-}
-
 .badge-compact {
   font-size: 0.68rem;
   padding: 2px 6px;
@@ -1189,11 +1187,25 @@ body.modal-open {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease;
+  touch-action: none;
+  overflow: hidden;
 }
 
 .lightbox-overlay.active {
   opacity: 1;
   pointer-events: auto;
+}
+
+.lightbox-img-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  cursor: zoom-in;
 }
 
 .lightbox-img {
@@ -1203,7 +1215,12 @@ body.modal-open {
   border: 1px solid var(--accent-cyan);
   box-shadow: 0 0 40px rgba(0, 229, 255, 0.3);
   object-fit: contain;
-  cursor: zoom-out;
+  cursor: inherit; /* follows the wrapper: zoom-in, grab when zoomed, grabbing while dragging */
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: center center;
 }
 
 .lightbox-close {
@@ -1285,6 +1302,7 @@ body.modal-open {
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7), 0 0 15px rgba(0, 229, 255, 0.05);
   overflow: hidden;
   font-family: var(--font-mono);
+  max-width: 100%;
 }
 
 .win-terminal-header {
@@ -1395,35 +1413,6 @@ body.modal-open {
 /* ==========================================================================
    MOBILE PINCH-TO-ZOOM LIGHTBOX
    ========================================================================== */
-.lightbox-overlay {
-  touch-action: none;
-  overflow: hidden;
-}
-
-.lightbox-img-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  touch-action: none;
-}
-
-.lightbox-img {
-  max-width: 95vw;
-  max-height: 90vh;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--accent-cyan);
-  box-shadow: 0 0 40px rgba(0, 229, 255, 0.3);
-  object-fit: contain;
-  cursor: grab;
-  user-select: none;
-  -webkit-user-select: none;
-  will-change: transform;
-}
-
 .lightbox-zoom-hint {
   position: absolute;
   bottom: 1.5rem;
@@ -1483,21 +1472,12 @@ body.modal-open {
 }
 
 /* Enhanced Lightbox Zoom & Desktop Mouse Dragging */
-.lightbox-img-wrapper {
-  cursor: zoom-in;
-}
-
 .lightbox-img-wrapper.is-zoomed {
   cursor: grab;
 }
 
 .lightbox-img-wrapper.is-dragging {
   cursor: grabbing !important;
-}
-
-.lightbox-img {
-  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
-  transform-origin: center center;
 }
 
 .lightbox-img-wrapper.is-dragging .lightbox-img {
@@ -1522,39 +1502,6 @@ body.modal-open {
    TECHY DATA HYDRATION ANIMATIONS
    PowerShell command stream & cyber decode effect on load
    ========================================================================== */
-
-/* Terminal output line stream animation */
-/* High-tech PowerShell terminal stream & typing decode animation */
-@keyframes termStreamIn {
-  0% {
-    opacity: 0;
-    transform: translateX(-10px);
-    filter: drop-shadow(0 0 8px var(--accent-green)) brightness(2);
-    clip-path: inset(0 100% 0 0);
-  }
-  25% {
-    opacity: 0.6;
-    filter: drop-shadow(0 0 6px var(--accent-cyan)) brightness(1.6);
-    clip-path: inset(0 60% 0 0);
-  }
-  60% {
-    opacity: 0.85;
-    clip-path: inset(0 15% 0 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-    filter: none;
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-.term-stream-line {
-  display: block;
-  animation: termStreamIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--line-index, 0) * 0.075s);
-  position: relative;
-}
 
 /* Hero cert pills cyber pop-in */
 @keyframes pillDecodeIn {
@@ -1684,14 +1631,10 @@ body.modal-open {
 
 .term-stream-line {
   display: block;
+  position: relative;
   margin-bottom: 3px;
   animation: termStreamIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(var(--line-index, 0) * 0.08s);
-}
-  50% { opacity: 0; }
-}
-.home-page .container {
-  padding-top: 0;
 }
 
 .home-page .hero-section {

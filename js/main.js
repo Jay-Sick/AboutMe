@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initProjects();
   initModalBackdropClose();
   initLightbox();
+  window.addEventListener("hashchange", openProjectFromUrl);
 });
 
 let allProjects = [];
@@ -20,14 +21,11 @@ let allEducation = [];
 let siteProfile = null;
 let searchTimeout = null;
 
-const GITHUB_USER = "Jay-Sick";
-
-function getRepoName() {
-  const pathParts = window.location.pathname.split("/").filter(Boolean);
-  if (pathParts.length > 0 && !pathParts[0].includes(".html")) {
-    return pathParts[0];
-  }
-  return window.location.hostname.includes("github.io") ? window.location.hostname.split(".")[0] : "portfolio";
+// Same tab only for projects.html links while already on projects.html; everything else opens a new tab
+function linkTarget(url) {
+  const onProjectsPage = window.location.pathname.endsWith("projects.html");
+  const goesToProjects = (url || "").startsWith("projects.html");
+  return onProjectsPage && goesToProjects ? "" : 'target="_blank" rel="noopener noreferrer"';
 }
 
 /**
@@ -71,6 +69,7 @@ async function initProfileAndCerts() {
     // 3. Profile & Terminal
     if (window.SITE_PROFILE) {
       siteProfile = window.SITE_PROFILE;
+      applyProfileLinks(siteProfile);
       renderTerminalWhoami(siteProfile, allCertifications);
     }
     if (!isFile) {
@@ -78,6 +77,7 @@ async function initProfileAndCerts() {
         const res = await fetch("data/profile.json", { cache: "no-store" });
         if (res.ok) {
           siteProfile = await res.json();
+          applyProfileLinks(siteProfile);
           renderTerminalWhoami(siteProfile, allCertifications);
         }
       } catch(e) {}
@@ -134,7 +134,7 @@ function renderEducation(eduList) {
     }
 
     return `
-      <div class="education-card hydrated" style="--card-index: ${idx};" style="background: var(--bg-card); border-left: 4px solid ${item.borderAccent || 'var(--accent-cyan)'}; border-radius: var(--radius-sm); padding: 1.5rem; border-top: 1px solid var(--border-color); border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+      <div class="education-card hydrated" style="--card-index: ${idx}; background: var(--bg-card); border-left: 4px solid ${item.borderAccent || 'var(--accent-cyan)'}; border-radius: var(--radius-sm); padding: 1.5rem; border-top: 1px solid var(--border-color); border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
         <div style="font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: 4px;">${item.institution}</div>
         <div class="${item.badgeClass || 'education-badge'}">
           ${degreeLinksHTML} // ${item.period}
@@ -185,6 +185,28 @@ function reorderSections(container, layoutOrder) {
       container.appendChild(el);
     }
   });
+}
+
+/**
+ * Fills every email / LinkedIn / GitHub link and label from profile.json
+ */
+function applyProfileLinks(profile) {
+  if (!profile) return;
+
+  if (profile.email) {
+    document.querySelectorAll(".cfg-email-link").forEach(el => el.href = "mailto:" + profile.email);
+    document.querySelectorAll(".cfg-email-text").forEach(el => el.textContent = profile.email);
+  }
+  if (profile.linkedin) {
+    const slug = profile.linkedin.replace(/\/+$/, "").split("/").pop();
+    document.querySelectorAll(".cfg-linkedin-link").forEach(el => el.href = profile.linkedin);
+    document.querySelectorAll(".cfg-linkedin-handle").forEach(el => el.textContent = "/in/" + slug);
+  }
+  if (profile.github) {
+    const handle = profile.github.replace(/\/+$/, "").split("/").pop();
+    document.querySelectorAll(".cfg-github-link").forEach(el => el.href = profile.github);
+    document.querySelectorAll(".cfg-github-handle").forEach(el => el.textContent = "@" + handle);
+  }
 }
 
 function renderCertifications(certs) {
@@ -257,7 +279,11 @@ function renderExperience(expList) {
  * Holds the loading spinner for 1.2 seconds, then streams the lines with cyber decode!
  */
 function renderTerminalWhoami(profile, certs) {
-  const certString = certs && certs.length ? certs.map(c => c.code).join(", ") : "CCNA, SEC+, NET+, LNX+, A+, AZ900";
+  const allCodes = Array.isArray(certs) ? certs.map(c => c.code).filter(Boolean) : [];
+  const certString = allCodes.join(", ");
+  const shortCertString = allCodes.length > 4
+    ? allCodes.slice(0, 4).join(", ") + ` (+${allCodes.length - 4} more)`
+    : certString;
   const whoamiOutput = document.getElementById("term-whoami-output");
   const servicesOutput = document.getElementById("term-services-output");
   if (!whoamiOutput) return;
@@ -271,7 +297,7 @@ function renderTerminalWhoami(profile, certs) {
   const whoamiLines = [
     `${profile.name} // ${profile.title}`,
     `<span class="term-highlight">Education:</span> ${profile.educationSummary}`,
-    `<span class="term-highlight">Certifications:</span> ${certString}`,
+    `<span class="term-highlight">Certifications:</span> ${shortCertString || "None loaded"}`,
     `<span class="term-highlight">Focus:</span> ${profile.focus}`
   ];
 
@@ -414,32 +440,6 @@ async function initProjects() {
     // If online on web server or GitHub Pages, fetch latest dynamically
     if (!isFile) {
       let loadedData = null;
-
-      if (window.location.hostname.includes("github.io")) {
-        const repo = getRepoName();
-        const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${repo}/contents/projects`;
-        try {
-          const apiRes = await fetch(apiUrl);
-          if (apiRes.ok) {
-            const files = await apiRes.json();
-            const projectFiles = files.filter(f => 
-              f.name.endsWith(".json") && 
-              f.name !== "projects.json" && 
-              f.name !== "manifest.json" &&
-              !f.name.startsWith("writeup-homelab-vlan") &&
-              f.type === "file"
-            );
-            if (projectFiles.length > 0) {
-              const fetchPromises = projectFiles.map(async (file) => {
-                const res = await fetch(file.download_url || `projects/${file.name}`);
-                return res.ok ? await res.json() : null;
-              });
-              const fetched = await Promise.all(fetchPromises);
-              loadedData = fetched.filter(p => p && p.title && !p.disabled);
-            }
-          }
-        } catch (e) {}
-      }
 
       if (!loadedData || loadedData.length === 0) {
         try {
@@ -600,7 +600,7 @@ function createProjectCardHTML(project, isHomeFeatured, index = 0) {
           View Details →
         </button>
         ${project.primaryLink ? `
-          <a href="${project.primaryLink.url}" target="_blank" rel="noopener noreferrer" class="btn-cyber-primary" style="padding: 6px 12px; font-size: 0.75rem; text-decoration: none;">
+          <a href="${project.primaryLink.url}" ${linkTarget(project.primaryLink.url)} class="btn-cyber-primary" style="padding: 6px 12px; font-size: 0.75rem; text-decoration: none;">
             ${project.primaryLink.label || "Link ↗"}
           </a>
         ` : ""}
@@ -719,7 +719,7 @@ function openProjectModal(project) {
         </div>
         <div class="modal-images-grid">
           ${imagesList.map((imgSrc, idx) => `
-            <img src="${imgSrc}" alt="${project.title} Preview ${idx + 1}" class="project-detail-img" onerror="this.style.opacity='0.4'" onclick="openImageLightbox('${imgSrc}')">
+            <img src="${imgSrc}" alt="${project.title} Preview ${idx + 1}" class="project-detail-img" loading="lazy" decoding="async" onerror="this.style.opacity='0.4'" onclick="openImageLightbox('${imgSrc}')">
           `).join("")}
         </div>
       </div>
@@ -742,7 +742,7 @@ function openProjectModal(project) {
 
     <div style="display: flex; gap: 12px; margin-top: 2rem; flex-wrap: wrap;">
       ${project.primaryLink ? `
-        <a href="${project.primaryLink.url}" target="_blank" rel="noopener noreferrer" class="btn-cyber-primary" style="text-decoration: none; padding: 8px 16px;">
+        <a href="${project.primaryLink.url}" ${linkTarget(project.primaryLink.url)} class="btn-cyber-primary" style="text-decoration: none; padding: 8px 16px;">
           ${project.primaryLink.label || "Visit Link ↗"}
         </a>
       ` : ""}
@@ -752,10 +752,50 @@ function openProjectModal(project) {
           GitHub Repository
         </a>
       ` : ""}
+      <button type="button" class="btn-cyber-outline btn-share-project" style="padding: 8px 16px; cursor: pointer; font: inherit; border-radius: var(--radius-sm);">
+        🔗 Share
+      </button>
     </div>
   `;
 
+  const shareBtn = modalBody.querySelector(".btn-share-project");
+  if (shareBtn) shareBtn.addEventListener("click", () => shareProject(project.id, shareBtn));
+
   modal.classList.add("active");
+}
+
+/**
+ * Copies a direct link to a project (projects.html#project-id) to the clipboard
+ */
+function shareProject(projectId, btn) {
+  const link = new URL("projects.html#" + encodeURIComponent(projectId), window.location.href).href;
+  const original = btn.innerHTML;
+
+  const showResult = (text) => {
+    btn.innerHTML = text;
+    setTimeout(() => { btn.innerHTML = original; }, 2000);
+  };
+
+  // Fallback for browsers/contexts where the Clipboard API isn't available
+  const fallbackCopy = () => {
+    const temp = document.createElement("textarea");
+    temp.value = link;
+    temp.setAttribute("readonly", "");
+    temp.style.position = "fixed";
+    temp.style.opacity = "0";
+    document.body.appendChild(temp);
+    temp.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(temp);
+    showResult(ok ? "✔ Link Copied!" : "✖ Copy failed");
+  };
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(link).then(() => showResult("✔ Link Copied!")).catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
 }
 
 window.closeProjectModal = function() {
@@ -1014,7 +1054,8 @@ function initLightbox() {
 }
 
 window.copyEmailToClipboard = function() {
-  const email = "jacek@notatestlol.com";
+  const email = siteProfile && siteProfile.email;
+  if (!email) return;
   navigator.clipboard.writeText(email).then(() => {
     const btn = document.getElementById("copy-email-btn");
     if (btn) {
@@ -1029,7 +1070,7 @@ window.copyEmailToClipboard = function() {
       }, 2000);
     }
   }).catch(() => {
-    alert("Email: jacek@notatestlol.com");
+    alert("Email: " + email);
   });
 };
 
@@ -1050,19 +1091,48 @@ function initTerminal(profile, certString) {
   const profLoc = profile ? profile.location : "Chicago, Illinois";
 
   const commands = {
-    help: "Available commands: [whoami, certs, projects, contact, clear]",
+    get help() {
+      return `Available commands: [${Object.keys(commands).join(", ")}]`;
+    },
     whoami: `${profName} // ${profTitle}. Location: ${profLoc}.`,
-    certs: certString || "CCNA, SEC+, NET+, LNX+, A+, AZ900. Click any badge to verify directly.",
-    projects: "OpenClaw AI Proxmox, AMV Converter, Enterprise Cisco Home Lab, DIY TrueNAS Cloud. See Projects tab.",
-    contact: `Email: jacek@notatestlol.com | Location: ${profLoc}`,
+    certs: certString || "No certifications loaded.",
+    get projects() {
+      const featured = allProjects.filter(p => p.featured).map(p => p.title);
+      return featured.length
+        ? `${featured.join(", ")}. See <a href="projects.html">Projects tab</a>.`
+        : `No projects loaded. See <a href="projects.html">Projects tab</a>.`;
+    },
+    contact: `Email: ${(profile && profile.email) || "not loaded"} | Location: ${profLoc}`,
     clear: "CLEAR"
   };
 
+  // Command history (up/down arrows)
+  const history = [];
+  let historyIndex = 0;
+
   input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowUp") {
+      if (!history.length) return;
+      e.preventDefault();
+      historyIndex = Math.max(0, historyIndex - 1);
+      input.value = history[historyIndex];
+      return;
+    }
+    if (e.key === "ArrowDown") {
+      if (!history.length) return;
+      e.preventDefault();
+      historyIndex = Math.min(history.length, historyIndex + 1);
+      input.value = history[historyIndex] || "";
+      return;
+    }
+
     if (e.key === "Enter") {
       const val = input.value.trim().toLowerCase();
       input.value = "";
       if (!val) return;
+
+      history.push(val);
+      historyIndex = history.length;
 
       if (val === "clear") {
         output.innerHTML = "";
@@ -1071,13 +1141,14 @@ function initTerminal(profile, certString) {
 
       const line = document.createElement("div");
       line.className = "term-line";
-      line.innerHTML = `<span class="term-prompt">C:\\Users\\Jacek&gt;</span> <span class="term-cmd">${val}</span>`;
+      line.innerHTML = `<span class="term-prompt">C:\\Users\\Jacek&gt;</span> <span class="term-cmd"></span>`;
+      line.querySelector(".term-cmd").textContent = val;  // typed text shown as plain text, never as HTML
       output.appendChild(line);
 
       const respLine = document.createElement("div");
       respLine.className = "term-output";
 
-      if (commands[val]) {
+      if (Object.prototype.hasOwnProperty.call(commands, val)) {
         respLine.innerHTML = commands[val].replace(/\n/g, "<br>");
       } else {
         respLine.innerHTML = `Command not recognized. Type <span class="term-highlight">help</span> for a list of commands.`;
@@ -1165,9 +1236,6 @@ function applySiteConfig() {
   const emailHeader = document.getElementById("cfg-email-header");
   if (emailHeader && cfg.emailHeader) emailHeader.textContent = cfg.emailHeader;
 
-  const emailDisp = document.getElementById("cfg-email-display");
-  if (emailDisp && cfg.emailAddress) emailDisp.textContent = cfg.emailAddress;
-
   const emailDesc = document.getElementById("cfg-email-desc");
   if (emailDesc && cfg.emailDescription) emailDesc.textContent = cfg.emailDescription;
 
@@ -1179,11 +1247,5 @@ function applySiteConfig() {
 
   const locText = document.getElementById("cfg-location-text");
   if (locText && cfg.locationText) locText.textContent = cfg.locationText;
-
-  // Bind email links and mailto anchors
-  if (cfg.emailAddress) {
-    document.querySelectorAll(".cfg-email-text").forEach(el => el.textContent = cfg.emailAddress);
-    document.querySelectorAll(".cfg-email-link").forEach(el => el.href = "mailto:" + cfg.emailAddress);
-  }
 }
 

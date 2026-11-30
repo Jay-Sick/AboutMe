@@ -5,8 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jacek Szewczyk // IT Professional</title>
   <link rel="icon" type="image/png" href="data/favicon.png">
-  <meta name="description" content="Professional IT portfolio of Jacek Szewczyk - Network Administration, Cybersecurity, Windows Systems, and IT Infrastructure.">
+  <link rel="apple-touch-icon" href="data/favicon.png">
+  <meta name="description" content="Professional IT portfolio of Jacek Szewczyk - Network Administration, Cybersecurity, Virtualization, and IT Infrastructure.">
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- ===== TRIAL: Link-preview tags. Delete this whole block to remove ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://notatestlol.com/">
+  <meta property="og:title" content="Jacek Szewczyk // IT Professional">
+  <meta property="og:description" content="Network administration, cybersecurity, and IT infrastructure projects, certifications, and experience.">
+  <meta property="og:image" content="https://notatestlol.com/data/favicon.png">
+  <meta name="twitter:card" content="summary">
+  <!-- ===== END TRIAL ===== -->
     <!-- ==========================================================================
        PAGE CONFIGURATION VARIABLES (EDIT YOUR TEXT HERE)
        Change your tagline, title, and bio right here at the top of the file!
@@ -56,19 +66,11 @@
     <!-- Hero Section -->
     <section class="hero-section">
       <div>
-        <div class="hero-tagline" id="cfg-hero-tagline">
-        </div>
-        <h1 class="hero-title" id="cfg-hero-title">
-          Enterprise Systems, Networking &amp; <span class="gradient-text">Cybersecurity Infrastructure.</span>
-        </h1>
+        <!-- Tagline, title and bio are filled in from PAGE_CONFIG at the top of this file -->
+        <div class="hero-tagline" id="cfg-hero-tagline"></div>
+        <h1 class="hero-title" id="cfg-hero-title"></h1>
         
-        <p class="hero-bio" id="cfg-hero-bio">
-          I'm <strong>Jacek Szewczyk</strong>, an <strong>IT Professional</strong> based in <strong>Chicago, Illinois</strong>. 
-          Specializing in <strong>Network Administration</strong>, <strong>Cybersecurity</strong>, 
-          <strong>Windows Server / Active Directory</strong>, and <strong>IT Systems Support</strong>. 
-          Holding certifications including CCNA, CompTIA Security+, Network+, and Linux+, 
-          I build robust network topologies, manage Windows enterprise environments, and support critical infrastructure.
-        </p>
+        <p class="hero-bio" id="cfg-hero-bio"></p>
 
         <!-- Certifications Pills (Populated dynamically from data/certifications.json) -->
         <div class="hero-stats-badge" id="hero-cert-pills"></div>
@@ -76,21 +78,27 @@
         <!-- Embedded Social Buttons with Official SVGs -->
         <div class="social-buttons-container">
           <!-- LinkedIn Embedded Button -->
-          <a href="https://www.linkedin.com/in/jacek-szewczyk/" target="_blank" rel="noopener noreferrer" class="btn-embed-social btn-linkedin cfg-linkedin-link">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-embed-social btn-linkedin cfg-linkedin-link">
             <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
             LinkedIn Profile
           </a>
 
           <!-- GitHub Embedded Button -->
-          <a href="https://github.com/Jay-Sick" target="_blank" rel="noopener noreferrer" class="btn-embed-social btn-github cfg-github-link">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-embed-social btn-github cfg-github-link">
             <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            GitHub @Jay-Sick
+            GitHub <span class="cfg-github-handle"></span>
           </a>
 
           <!-- Direct Email Button -->
-          <a href="mailto:jacek@notatestlol.com" class="btn-embed-social btn-cyber-primary cfg-email-link">
+          <a href="#" class="btn-embed-social btn-cyber-primary cfg-email-link">
             <svg viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/></svg>
-            jacek@notatestlol.com
+            <span class="cfg-email-text"></span>
+          </a>
+
+          <!-- Resume Download Button -->
+          <a href="resume.pdf" download="Jacek-Szewczyk-Resume.pdf" class="btn-embed-social btn-cyber-primary">
+            <svg viewBox="0 0 24 24"><path d="M12 21l-8-9h6V0h4v12h6l-8 9zM0 22v2h24v-2H0z"/></svg>
+            Download Resume
           </a>
 
           <!-- View Projects Button -->
@@ -205,12 +213,12 @@
       </p>
 
       <div class="social-buttons-container" style="justify-content: center;">
-        <a href="https://www.linkedin.com/in/jacek-szewczyk/" target="_blank" rel="noopener noreferrer" class="btn-embed-social btn-linkedin">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-embed-social btn-linkedin cfg-linkedin-link">
           <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
           LinkedIn Profile
         </a>
 
-        <a href="https://github.com/Jay-Sick" target="_blank" rel="noopener noreferrer" class="btn-embed-social btn-github">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-embed-social btn-github cfg-github-link">
           <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
           GitHub Profile
         </a>
@@ -237,13 +245,16 @@
         <span>&copy; 2026 JACEK SZEWCZYK. ALL RIGHTS RESERVED. // CHICAGO, ILLINOIS</span>
       </div>
       <div class="social-buttons-container">
-        <a href="https://www.linkedin.com/in/jacek-szewczyk/" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); font-size: 0.8rem;">[LinkedIn]</a>
-        <a href="https://github.com/Jay-Sick" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); font-size: 0.8rem;">[GitHub]</a>
-        <a href="mailto:jacek@notatestlol.com" style="color: var(--text-muted); font-size: 0.8rem;">[Email]</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="cfg-linkedin-link" style="color: var(--text-muted); font-size: 0.8rem;">[LinkedIn]</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="cfg-github-link" style="color: var(--text-muted); font-size: 0.8rem;">[GitHub]</a>
+        <a href="#" class="cfg-email-link" style="color: var(--text-muted); font-size: 0.8rem;">[Email]</a>
       </div>
     </div>
   </footer>
 
   <script src="js/main.js"></script>
+  <!-- GoatCounter analytics -->
+  <script data-goatcounter="https://jacekszewczyk.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

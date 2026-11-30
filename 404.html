@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 // Jacek Szewczyk</title>
+  <meta name="robots" content="noindex">
+  <!-- Paths start with "/" so they work no matter which missing URL was visited -->
+  <link rel="icon" type="image/png" href="/data/favicon.png">
+  <link rel="apple-touch-icon" href="/data/favicon.png">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="sys-banner">
+    <div>
+      <span class="status-dot" style="background: var(--accent-red); box-shadow: 0 0 8px var(--accent-red);"></span>
+      <span>ERROR 404 // RESOURCE NOT FOUND</span>
+    </div>
+    <div><span>STATUS: OFFLINE</span></div>
+  </div>
+
+  <main class="container" style="max-width: 760px; min-height: 75vh; display: flex; align-items: center;">
+    <!-- display:block overrides the rule that hides the terminal on phones -->
+    <div class="terminal-window" style="width: 100%; display: block;">
+      <div class="win-terminal-header">
+        <div class="win-tab-active">
+          <svg class="win-ps-icon" viewBox="0 0 16 16" width="12" height="12">
+            <path fill="#00e5ff" d="M1.5 2.5l5 5.5-5 5.5h2.5l5-5.5-5-5.5zM8 12.5h6.5v1H8z"/>
+          </svg>
+          <span>Administrator: Windows PowerShell</span>
+          <span class="win-tab-close">✕</span>
+        </div>
+        <div class="win-controls">
+          <div class="win-btn">─</div>
+          <div class="win-btn">□</div>
+          <div class="win-btn win-close">✕</div>
+        </div>
+      </div>
+
+      <div class="terminal-body">
+        <div class="term-line">
+          <span class="term-prompt">C:\Users\Jacek&gt;</span>
+          <span class="term-cmd">cd <span id="missing-path">/unknown</span></span>
+        </div>
+        <div class="term-output" style="color: var(--accent-red);">
+          cd : Cannot find path because it does not exist.<br>
+          + CategoryInfo : ObjectNotFound (404)
+        </div>
+
+        <div class="term-line" style="margin-top: 14px;">
+          <span class="term-prompt">C:\Users\Jacek&gt;</span>
+          <span class="term-cmd">Get-Help</span>
+        </div>
+        <div class="term-output">
+          Return to a valid location:<br>
+          &gt; <a href="/">Home</a>
+        </div>
+
+        <div class="term-line" style="margin-top: 14px;">
+          <span class="term-prompt">C:\Users\Jacek&gt;</span> <span class="term-cursor">█</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // textContent, not innerHTML, so a crafted URL can't inject HTML into the page
+    document.getElementById("missing-path").textContent = window.location.pathname;
+  </script>
+
+  <!-- GoatCounter analytics -->
+  <script data-goatcounter="https://jacekszewczyk.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

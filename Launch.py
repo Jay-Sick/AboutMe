@@ -11,11 +11,13 @@ FEATURES:
 """
 
 import os
+import re
 import sys
 import glob
 import json
 import socket
 import webbrowser
+from datetime import date
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 
 DEFAULT_PORT = 8000
@@ -89,6 +91,26 @@ def sync_projects(base_dir):
 
     return sorted_projects
 
+def update_copyright_year(base_dir):
+    """
+    Updates the year in every "&copy; YYYY" footer to the current year.
+    Runs on server launch; only rewrites files whose year is out of date.
+    """
+    year = str(date.today().year)
+    updated = []
+    for filepath in glob.glob(os.path.join(base_dir, "*.html")):
+        try:
+            with open(filepath, "r", encoding="utf-8", newline="") as f:
+                content = f.read()
+            new_content = re.sub(r"(&copy;\s*)\d{4}", lambda m: m.group(1) + year, content)
+            if new_content != content:
+                with open(filepath, "w", encoding="utf-8", newline="") as f:
+                    f.write(new_content)
+                updated.append(os.path.basename(filepath))
+        except Exception:
+            pass
+    return year, updated
+
 class DynamicPortfolioHandler(SimpleHTTPRequestHandler):
     """
     Custom request handler that automatically re-scans the projects folder
@@ -130,6 +152,7 @@ def run_server():
 
     # Initial sync on server launch
     initial_projects = sync_projects(base_dir)
+    year, year_updated = update_copyright_year(base_dir)
     port = find_free_port(DEFAULT_PORT)
     url = f"http://localhost:{port}/index.html"
 
@@ -140,6 +163,10 @@ def run_server():
     print(f"  [+] Local URL        : {url}")
     print(f"  [+] Loaded Projects  : {len(initial_projects)} active projects detected")
     print("  [+] Auto-Sync Mode   : ACTIVE (No need to run sync.py!)")
+    if year_updated:
+        print(f"  [+] Copyright Year   : updated to {year} in {', '.join(year_updated)}")
+    else:
+        print(f"  [+] Copyright Year   : already {year}")
     print("  [!] Press Ctrl+C anytime to stop the server.")
     print("=" * 68)
 

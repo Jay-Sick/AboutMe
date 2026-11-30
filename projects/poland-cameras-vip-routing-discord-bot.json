@@ -11,6 +11,10 @@
   "startDate": "2026-11",
   "status": "Live Production",
   "stats": "AI-Assisted • Debian • route_localnet • systemd",
+  "primaryLink": {
+    "label": "View Original Project ↗",
+    "url": "projects.html#poland-cctv-nat-proxy"
+  },
   "tags": [
     "AI-Assisted Development",
     "Debian",

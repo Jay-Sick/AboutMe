@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact // Jacek Szewczyk</title>
   <link rel="icon" type="image/png" href="data/favicon.png">
+  <link rel="apple-touch-icon" href="data/favicon.png">
   <meta name="description" content="Professional contact information for Jacek Szewczyk.">
   <link rel="stylesheet" href="css/style.css">
     <!-- ==========================================================================
@@ -12,12 +13,11 @@
        Change your contact information, email copy, and headers here!
        ========================================================================== -->
   <script>
-    const PAGE_CONFIG = {
+    window.PAGE_CONFIG = {
       sectionTitle: "Contact Information",
       sectionSubtitle: "Reach out directly for professional inquiries, network administration roles, cybersecurity, and IT positions.",
 
-      emailHeader: "// Direct Email Inquires",
-      emailAddress: "jacek@notatestlol.com",
+      emailHeader: "// Direct Email Inquiries",
       emailDescription: "Primary professional correspondence channel. Monitored daily for IT infrastructure, networking, cybersecurity, and employment inquiries.",
 
       profilesHeader: "// Professional Profiles",
@@ -26,7 +26,6 @@
     };
   </script>
 
-  <script src="projects/projects.js"></script>
 </head>
 <body>
 
@@ -59,10 +58,11 @@
   </header>
 
   <main class="container">
+    <!-- Title, subtitle and card text are filled in from PAGE_CONFIG at the top of this file -->
     <div class="section-header">
       <div class="section-label"><span>//</span> Direct Communications</div>
-      <h1 class="section-title" id="cfg-contact-title">Contact Information</h1>
-      <p class="section-subtitle" id="cfg-contact-sub">Reach out directly for professional inquiries, network administration roles, cybersecurity, and IT positions.</p>
+      <h1 class="section-title" id="cfg-contact-title"></h1>
+      <p class="section-subtitle" id="cfg-contact-sub"></p>
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 2rem; margin-top: 2rem;">
@@ -70,13 +70,13 @@
       <!-- Primary Email Card with One-Click Copy -->
       <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;">
         <div>
-          <div id="cfg-email-header" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-green); margin-bottom: 8px;">// Direct Email Inquires</div>
-          <h3 id="cfg-email-display" style="color: #fff; font-size: 1.5rem; margin-bottom: 0.5rem; word-break: break-all;">jacek@notatestlol.com</h3>
-          <p id="cfg-email-desc" style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;">Primary professional correspondence channel. Monitored daily for IT infrastructure, networking, cybersecurity, and employment inquiries.</p>
+          <div id="cfg-email-header" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-green); margin-bottom: 8px;"></div>
+          <h3 id="cfg-email-display" class="cfg-email-text" style="color: #fff; font-size: 1.5rem; margin-bottom: 0.5rem; word-break: break-all;"></h3>
+          <p id="cfg-email-desc" style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;"></p>
         </div>
 
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <a href="mailto:jacek@notatestlol.com" class="btn-embed-social btn-cyber-primary" style="flex: 1; justify-content: center; padding: 10px 16px;">
+          <a href="#" class="btn-embed-social btn-cyber-primary cfg-email-link" style="flex: 1; justify-content: center; padding: 10px 16px;">
             <svg viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/></svg>
             Send Email
           </a>
@@ -90,25 +90,31 @@
       <!-- Professional Profiles Card -->
       <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;">
         <div>
-          <div id="cfg-profiles-header" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-cyan); margin-bottom: 8px;">// Professional Profiles</div>
-          <h3 id="cfg-profiles-heading" style="color: #fff; font-size: 1.5rem; margin-bottom: 1rem;">Online Verification</h3>
+          <div id="cfg-profiles-header" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-cyan); margin-bottom: 8px;"></div>
+          <h3 id="cfg-profiles-heading" style="color: #fff; font-size: 1.5rem; margin-bottom: 1rem;"></h3>
           
           <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 1.5rem;">
             <!-- LinkedIn -->
-            <a href="https://www.linkedin.com/in/Jacek-Szewczyk/" target="_blank" rel="noopener noreferrer" class="btn-embed-social btn-linkedin" style="justify-content: flex-start; padding: 10px 14px;">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-embed-social btn-linkedin cfg-linkedin-link" style="justify-content: flex-start; padding: 10px 14px;">
               <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-              <span>LinkedIn: <strong>/in/Jacek-Szewczyk</strong></span>
+              <span>LinkedIn: <strong class="cfg-linkedin-handle"></strong></span>
             </a>
 
             <!-- GitHub -->
-            <a href="https://github.com/Jay-Sick" target="_blank" rel="noopener noreferrer" class="btn-embed-social btn-github" style="justify-content: flex-start; padding: 10px 14px;">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-embed-social btn-github cfg-github-link" style="justify-content: flex-start; padding: 10px 14px;">
               <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span>GitHub: <strong>@Jay-Sick</strong></span>
+              <span>GitHub: <strong class="cfg-github-handle"></strong></span>
+            </a>
+
+            <!-- Resume -->
+            <a href="resume.pdf" download="Jacek-Szewczyk-Resume.pdf" class="btn-embed-social btn-cyber-primary" style="justify-content: flex-start; padding: 10px 14px;">
+              <svg viewBox="0 0 24 24"><path d="M12 21l-8-9h6V0h4v12h6l-8 9zM0 22v2h24v-2H0z"/></svg>
+              <span>Resume: <strong>Download PDF</strong></span>
             </a>
           </div>
         </div>
 
-        <div id="cfg-location-text" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim); border-top: 1px solid var(--border-color); padding-top: 10px;">LOCATION: Chicago, Illinois, USA</div>
+        <div id="cfg-location-text" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim); border-top: 1px solid var(--border-color); padding-top: 10px;"></div>
       </div>
 
     </div>
@@ -127,5 +133,8 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <!-- GoatCounter analytics -->
+  <script data-goatcounter="https://jacekszewczyk.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
