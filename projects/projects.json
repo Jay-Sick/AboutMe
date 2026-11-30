@@ -136,6 +136,70 @@
     ]
   },
   {
+    "id": "echo-remote-app",
+    "title": "Echo Show Music Control App",
+    "subtitle": "Always-on Bluetooth music display for a repurposed Amazon Echo Show 5 running LineageOS",
+    "categories": [
+      "Software",
+      "AI",
+      "Hardware"
+    ],
+    "date": "December 2026",
+    "startDate": "2026-12",
+    "status": "Released",
+    "featured": false,
+    "stats": "Kotlin \u2022 Jetpack Compose \u2022 LineageOS 18.1 \u2022 Bluetooth AVRCP",
+    "primaryLink": {
+      "label": "Visit Github \u2197",
+      "url": "https://github.com/Jay-Sick/EchoRemote"
+    },
+    "tags": [
+      "Android",
+      "Kotlin",
+      "Jetpack Compose",
+      "Material 3",
+      "LineageOS",
+      "Bluetooth",
+      "A2DP",
+      "AVRCP",
+      "MediaSession",
+      "REST APIs",
+      "Android Studio",
+      "Gradle",
+      "ADB",
+      "TWRP",
+      "Hardware Repurposing",
+      "AI",
+      "AI-Assisted Development"
+    ],
+    "summary": "Built Echo Remote through AI-assisted app development\u2014an Android app that turns a 2019 Amazon Echo Show 5 flashed with LineageOS 18.1 (Android 11) into a dedicated, always-on Bluetooth speaker display. When a phone streams music to the Echo, the app shows the song title, artist, album, album art, a live progress bar, and a clock, with touchscreen playback and volume controls sent back to the phone over Bluetooth AVRCP.",
+    "highlights": [
+      "Built the application using an AI-assisted development workflow to accelerate Kotlin/Compose implementation, Bluetooth stack debugging, and Android 11 platform workarounds.",
+      "Connected to the Android Bluetooth stack's AVRCP controller media session via MediaBrowser and MediaController to read live song metadata and playback state, and send play, pause, and skip commands to the phone.",
+      "Built a full-screen Jetpack Compose (Material 3) interface sized for the Echo's 5.5\" 960\u00d7480 display, with a smooth progress bar that estimates song position between Bluetooth status updates.",
+      "Worked around the ROM's disabled Bluetooth cover-art feature with an online album art lookup that falls back across the iTunes Search API, MusicBrainz/Cover Art Archive, and Deezer, using title cleanup, caching, and an on-cover source label.",
+      "Synced the Echo's speaker volume with AudioManager and a volume-change broadcast receiver, so on-screen controls stay accurate when volume changes from the phone or hardware buttons.",
+      "Solved launch-on-boot under Android 11's background-launch restrictions and the low-RAM ROM's disabled overlay permission by adding an optional home-screen mode through a toggleable activity-alias.",
+      "Added a settings menu with in-app brightness control, dark/light mode, a hide-album-art mode with a larger centered layout, and saved preferences.",
+      "Investigated AVRCP's limits and found it has no seek-to-position command; tested a hold-to-fast-forward workaround and documented why the progress bar remains read-only."
+    ],
+    "techSpecs": {
+      "Target Device": "2019 Amazon Echo Show 5 (checkers), arm64-v8a",
+      "Operating System": "LineageOS 18.1 (Android 11) as a Bluetooth A2DP Sink",
+      "Language & UI": "Kotlin / Jetpack Compose (Material 3)",
+      "Bluetooth Integration": "A2DP Audio, AVRCP Controller Media Session",
+      "Android APIs": "MediaBrowser, MediaController, MediaSessionManager, AudioManager, PackageManager, Window Brightness & Insets",
+      "Album Art Sources": "iTunes Search API, MusicBrainz / Cover Art Archive, Deezer",
+      "Build Tools": "Android Studio, Gradle 8.14.3, AGP 8.11.1, Kotlin 2.1.20",
+      "Development Approach": "AI-Assisted App Development",
+      "Distribution": "GitHub Releases (APK)",
+      "Core Skills": "Android Development, AI-Assisted Development, Bluetooth Media Protocols, REST API Integration, Platform Restriction Workarounds, UI Design for Embedded Displays, Custom ROM Hardware"
+    },
+    "images": [
+      "projects/images/EchoRemote.jpg"
+    ]
+  },
+  {
     "id": "poland-cameras-vip-routing-discord-bot",
     "title": "Reolink VIP Ping Routing & Discord Remote Reboot Bot",
     "subtitle": "AI-assisted local VIP ping routing and a systemd-managed Discord bot for remote camera recovery",

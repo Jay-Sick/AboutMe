@@ -673,7 +673,7 @@ function openProjectModal(project) {
   if (project.techSpecs) {
     specsHTML = `
       <div style="background: #090c12; border: 1px solid var(--border-color); border-radius: 6px; padding: 1.25rem; margin: 1.25rem 0; font-family: var(--font-mono); font-size: 0.82rem;">
-        <div style="color: var(--accent-green); font-weight: 700; margin-bottom: 8px;">// TECHNICAL SPECIFICATIONS</div>
+        <div style="color: var(--accent-green); font-weight: 700; margin-bottom: 8px;">// Technical Specifications</div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;">
           ${Object.entries(project.techSpecs).map(([key, val]) => `
             <div><span style="color: var(--text-dim);">${key}:</span> <span style="color: var(--accent-cyan);">${val}</span></div>
@@ -736,9 +736,9 @@ function openProjectModal(project) {
     <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 0.5rem;">${project.subtitle || project.summary}</p>
     
     ${badgeOrStats}
+    ${imageHTML}
     ${specsHTML}
     ${highlightsHTML}
-    ${imageHTML}
 
     <div style="display: flex; gap: 12px; margin-top: 2rem; flex-wrap: wrap;">
       ${project.primaryLink ? `

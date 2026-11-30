@@ -1069,8 +1069,8 @@ footer {
 }
 
 .project-modal-image-wrapper {
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
+  margin-top: 0.25rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--border-color);
 }
 
@@ -1639,4 +1639,8 @@ body.modal-open {
 
 .home-page .hero-section {
   padding-top: 0;
+}
+
+.education-badge a {
+  text-underline-offset: 4px;
 }
