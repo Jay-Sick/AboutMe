@@ -58,5 +58,15 @@
     "verifyUrl": "https://learn.microsoft.com/en-us/users/jacekszewczyk-7861/credentials/fbaf0d7b64aaf9fc?ref=https%3A%2F%2Fwww.linkedin.com%2F",
     "accentColor": "#0078d4",
     "verifyLabel": "Verify on MS Learn ↗"
+  },
+  {
+    "id": "ccna cybr",
+    "code": "CCNACBR",
+    "name": "CCNA Cybersecurity",
+    "issuer": "Cisco",
+    "exam": "200-201",
+    "verifyUrl": "https://www.credly.com/badges/41f036ab-821c-45cd-874e-7a8ac44e78ef/public_url",
+    "accentColor": "#ff3366",
+    "verifyLabel": "Verify on Credly ↗"
   }
 ]
