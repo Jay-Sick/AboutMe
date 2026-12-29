@@ -12,7 +12,7 @@
     "location": "Chicago, Illinois, USA",
     "badgeClass": "education-badge",
     "borderAccent": "var(--accent-cyan)",
-    "description": "Upper-division coursework emphasizing enterprise cloud architectures, IT infrastructure administration, and network security engineering."
+    "description": "Cumulative GPA: <strong>4.0</strong><br> Upper-division coursework emphasizing enterprise cloud architectures, IT infrastructure administration, and network security engineering."
   },
   {
     "id": "moraine-valley",
@@ -31,6 +31,6 @@
     "location": "Chicago, Illinois, USA",
     "badgeClass": "education-badge badge-green",
     "borderAccent": "var(--accent-green)",
-    "description": "Cumulative GPA: <strong>3.72</strong>. President of the Cybersecurity Club. Phi Theta Kappa Honor Society."
+    "description": "Cumulative GPA: <strong>3.72</strong><br> President of the Cybersecurity Club. Phi Theta Kappa Honor Society."
   }
 ]

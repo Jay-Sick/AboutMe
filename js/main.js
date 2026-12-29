@@ -235,25 +235,31 @@ function renderExperience(expList) {
   const expContainer = document.getElementById("experience-container");
   if (!expContainer) return;
 
-  expContainer.innerHTML = expList.map((item, idx) => `
-    <div class="experience-card hydrated" style="--card-index: ${idx};">
-      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 4px;">
-        <h3 style="color: #fff; font-size: 1.25rem; font-weight: 700;">${item.organization}</h3>
-        <span style="font-family: var(--font-mono); color: var(--accent-amber); font-size: 0.85rem;">${item.period}</span>
-      </div>
-      <div class="experience-role-badge">
-        ${item.role} // ${item.location}
-      </div>
-      <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-top: 6px;">
-        ${item.description}
-      </p>
-      ${item.skills ? `
-        <div class="project-tags" style="margin-top: 10px; margin-bottom: 0;">
-          ${item.skills.map(s => `<span class="tag-chip">#${s}</span>`).join("")}
+  expContainer.innerHTML = expList.map((item, idx) => {
+    const color = item.accentColor || "#ffb703";
+    return `
+      <div class="experience-card hydrated" style="--card-index: ${idx}; border-left-color: ${color};">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px;">
+          ${item.logo
+            ? `<h3 style="margin: 0; max-width: 100%;"><img src="${item.logo}" alt="${item.organization}" style="height: ${item.logoHeight || 32}px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; display: block;"></h3>`
+            : `<h3 style="color: #fff; font-size: 1.25rem; font-weight: 700;">${item.organization}</h3>`
+          }
+          <span style="font-family: var(--font-mono); color: ${color}; font-size: 0.85rem;">${item.period}</span>
         </div>
-      ` : ""}
-    </div>
-  `).join("");
+        <div class="experience-role-badge" style="color: ${color}; border-color: ${color}4d; background: ${color}1a;">
+          ${item.role} // ${item.location}
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-top: 6px;">
+          ${item.description}
+        </p>
+        ${item.skills ? `
+          <div class="project-tags" style="margin-top: 10px; margin-bottom: 0;">
+            ${item.skills.map(s => `<span class="tag-chip">#${s}</span>`).join("")}
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }).join("");
 }
 
 

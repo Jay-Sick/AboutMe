@@ -11,7 +11,7 @@
   "date": "September 2026",
   "startDate": "2026-09",
   "status": "Live Production",
-  "featured": true,
+  "featured": false,
   "stats": "Proxmox VE • OpenClaw • Gemini • SearXNG",
   "primaryLink": null,
   "tags": [

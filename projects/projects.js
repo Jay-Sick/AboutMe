@@ -43,57 +43,48 @@ window.PROJECTS_DATA = [
     ]
   },
   {
-    "id": "openclaw-proxmox-ai",
-    "title": "Self-Hosted Agentic AI with OpenClaw on Proxmox",
-    "subtitle": "Deploying AI agents for automation, information processing, and application development",
+    "id": "poland-cctv-nat-proxy",
+    "title": "Remote CCTV Gateway & Dynamic NAT Proxy (Poland Site)",
+    "subtitle": "Zero-maintenance, fanless Debian surveillance gateway with ARP-based VIP mapping and volatile RAM storage tuning",
     "categories": [
-      "AI",
-      "Virtualization",
-      "Automation"
+      "Networking",
+      "Infrastructure"
     ],
-    "date": "September 2026",
-    "startDate": "2026-09",
+    "date": "May 2026",
+    "startDate": "2026-05",
     "status": "Live Production",
+    "stats": "Debian \u2022 Dynamic NAT \u2022 Tailscale \u2022 Reolink",
     "featured": true,
-    "stats": "Proxmox VE \u2022 OpenClaw \u2022 Gemini \u2022 SearXNG",
-    "primaryLink": null,
+    "primaryLink": {
+      "label": "Visit Github \u2197",
+      "url": "https://github.com/Jay-Sick/PolandCameras"
+    },
     "tags": [
-      "Proxmox VE",
-      "OpenClaw",
-      "Agentic AI",
-      "Google Gemini",
-      "SearXNG",
-      "Virtualization",
+      "Debian",
       "Linux",
-      "Self-Hosted AI",
-      "AI Automation",
-      "Software Development",
-      "System Administration",
-      "Homelab Infrastructure"
+      "iptables",
+      "Tailscale",
+      "ZeroTier",
+      "Reolink",
+      "CCTV",
+      "Networking"
     ],
-    "summary": "Deployed OpenClaw, a self-hosted AI agent platform, in a virtualized Proxmox VE environment and experimented with integrating AI models and web search tools to automate practical tasks.",
+    "summary": "Engineered a resilient, fanless remote surveillance gateway on Debian to maintain persistent Virtual IP access to Reolink cameras assigned dynamic DHCP addresses. Automated ARP-based iptables DNAT syncing and hardened host storage against NAND wear for continuous, unmonitored overseas operation.",
     "highlights": [
-      "Deployed OpenClaw in a dedicated Proxmox VE virtual machine, establishing a self-hosted environment for experimenting with AI agents.",
-      "Configured the Linux environment and application dependencies required to run OpenClaw, gaining practical experience with system administration and AI service deployment.",
-      "Experimented with OpenClaw, Google Gemini, and SearXNG to explore how AI models and search tools can work together in multi-step workflows.",
-      "Explored how agentic AI can move beyond conversational responses to execute multi-step tasks, interact with tools, produce usable artifacts, and make changes based on feedback.",
-      "Applied Proxmox virtualization and homelab infrastructure practices to support an isolated, self-managed environment for AI experimentation."
+      "Engineered a MAC-aware NAT sync daemon using arp-scan and iptables DNAT rules to map dynamic camera DHCP leases to fixed 192.168.99.X Virtual IPs.",
+      "Configured Tailscale and ZeroTier mesh overlays to advertise the static VIP subnet, enabling persistent remote camera stream access without open WAN ports.",
+      "Protected onboard mini PC storage against NAND degradation by mounting /var/log to tmpfs RAM, enforcing volatile journald logging, and setting noatime/swappiness parameters.",
+      "Automated sync routines using systemd oneshot services and minute-interval timers to guarantee rule persistence and instant recovery after network toggles."
     ],
     "techSpecs": {
-      "Hypervisor": "Proxmox VE",
-      "AI Agent Platform": "OpenClaw",
-      "AI Model": "Google Gemini",
-      "Search Integration": "SearXNG",
-      "Operating System": "Linux Virtual Machine",
-      "Virtualization": "KVM/QEMU Virtual Machine Management",
-      "Infrastructure": "Self-Hosted Homelab Hardware",
-      "Automation Workflows": "Hacker News Research, Article Summarization, PDF Generation, Iterative Document Editing",
-      "Application Development": "AI-Assisted Browser Game Development and Responsive Scaling Debugging",
-      "Core Skills": "Linux Administration, Virtualization, AI Tool Integration, Workflow Automation, Software Testing, Prompt Iteration, Document Generation"
+      "Host Gateway": "Coofun N40 Mini PC (Debian, Fanless, PoE PD-powered)",
+      "Networking Stack": "iptables DNAT, arp-scan, Tailscale, ZeroTier",
+      "Cameras & Hardware": "2x Reolink TrackMix 4K, 1x RLC-520A, RLA-PS1E PoE Switch",
+      "Flash Protection": "tmpfs /var/log, Volatile journald, swappiness=1, noatime"
     },
     "featuredOrder": 2,
     "images": [
-      "projects/images/openclawstatus.png"
+      "projects/images/PolandCameraSetup-mdremoved.jpg"
     ]
   },
   {
@@ -362,6 +353,60 @@ window.PROJECTS_DATA = [
     }
   },
   {
+    "id": "openclaw-proxmox-ai",
+    "title": "Self-Hosted Agentic AI with OpenClaw on Proxmox",
+    "subtitle": "Deploying AI agents for automation, information processing, and application development",
+    "categories": [
+      "AI",
+      "Virtualization",
+      "Automation"
+    ],
+    "date": "September 2026",
+    "startDate": "2026-09",
+    "status": "Live Production",
+    "featured": false,
+    "stats": "Proxmox VE \u2022 OpenClaw \u2022 Gemini \u2022 SearXNG",
+    "primaryLink": null,
+    "tags": [
+      "Proxmox VE",
+      "OpenClaw",
+      "Agentic AI",
+      "Google Gemini",
+      "SearXNG",
+      "Virtualization",
+      "Linux",
+      "Self-Hosted AI",
+      "AI Automation",
+      "Software Development",
+      "System Administration",
+      "Homelab Infrastructure"
+    ],
+    "summary": "Deployed OpenClaw, a self-hosted AI agent platform, in a virtualized Proxmox VE environment and experimented with integrating AI models and web search tools to automate practical tasks.",
+    "highlights": [
+      "Deployed OpenClaw in a dedicated Proxmox VE virtual machine, establishing a self-hosted environment for experimenting with AI agents.",
+      "Configured the Linux environment and application dependencies required to run OpenClaw, gaining practical experience with system administration and AI service deployment.",
+      "Experimented with OpenClaw, Google Gemini, and SearXNG to explore how AI models and search tools can work together in multi-step workflows.",
+      "Explored how agentic AI can move beyond conversational responses to execute multi-step tasks, interact with tools, produce usable artifacts, and make changes based on feedback.",
+      "Applied Proxmox virtualization and homelab infrastructure practices to support an isolated, self-managed environment for AI experimentation."
+    ],
+    "techSpecs": {
+      "Hypervisor": "Proxmox VE",
+      "AI Agent Platform": "OpenClaw",
+      "AI Model": "Google Gemini",
+      "Search Integration": "SearXNG",
+      "Operating System": "Linux Virtual Machine",
+      "Virtualization": "KVM/QEMU Virtual Machine Management",
+      "Infrastructure": "Self-Hosted Homelab Hardware",
+      "Automation Workflows": "Hacker News Research, Article Summarization, PDF Generation, Iterative Document Editing",
+      "Application Development": "AI-Assisted Browser Game Development and Responsive Scaling Debugging",
+      "Core Skills": "Linux Administration, Virtualization, AI Tool Integration, Workflow Automation, Software Testing, Prompt Iteration, Document Generation"
+    },
+    "featuredOrder": 2,
+    "images": [
+      "projects/images/openclawstatus.png"
+    ]
+  },
+  {
     "id": "harbortech-aws-course",
     "title": "HarborTech AWS Cloud Operations Program",
     "subtitle": "AWS Academy Cloud Operations & Infrastructure",
@@ -408,49 +453,6 @@ window.PROJECTS_DATA = [
     "images": [
       "projects/images/HTClass1.png",
       "projects/images/HTClass2.png"
-    ]
-  },
-  {
-    "id": "poland-cctv-nat-proxy",
-    "title": "Remote CCTV Gateway & Dynamic NAT Proxy (Poland Site)",
-    "subtitle": "Zero-maintenance, fanless Debian surveillance gateway with ARP-based VIP mapping and volatile RAM storage tuning",
-    "categories": [
-      "Networking",
-      "Infrastructure"
-    ],
-    "date": "May 2026",
-    "startDate": "2026-05",
-    "status": "Live Production",
-    "stats": "Debian \u2022 Dynamic NAT \u2022 Tailscale \u2022 Reolink",
-    "primaryLink": {
-      "label": "Visit Github \u2197",
-      "url": "https://github.com/Jay-Sick/PolandCameras"
-    },
-    "tags": [
-      "Debian",
-      "Linux",
-      "iptables",
-      "Tailscale",
-      "ZeroTier",
-      "Reolink",
-      "CCTV",
-      "Networking"
-    ],
-    "summary": "Engineered a resilient, fanless remote surveillance gateway on Debian to maintain persistent Virtual IP access to Reolink cameras assigned dynamic DHCP addresses. Automated ARP-based iptables DNAT syncing and hardened host storage against NAND wear for continuous, unmonitored overseas operation.",
-    "highlights": [
-      "Engineered a MAC-aware NAT sync daemon using arp-scan and iptables DNAT rules to map dynamic camera DHCP leases to fixed 192.168.99.X Virtual IPs.",
-      "Configured Tailscale and ZeroTier mesh overlays to advertise the static VIP subnet, enabling persistent remote camera stream access without open WAN ports.",
-      "Protected onboard mini PC storage against NAND degradation by mounting /var/log to tmpfs RAM, enforcing volatile journald logging, and setting noatime/swappiness parameters.",
-      "Automated sync routines using systemd oneshot services and minute-interval timers to guarantee rule persistence and instant recovery after network toggles."
-    ],
-    "techSpecs": {
-      "Host Gateway": "Coofun N40 Mini PC (Debian, Fanless, PoE PD-powered)",
-      "Networking Stack": "iptables DNAT, arp-scan, Tailscale, ZeroTier",
-      "Cameras & Hardware": "2x Reolink TrackMix 4K, 1x RLC-520A, RLA-PS1E PoE Switch",
-      "Flash Protection": "tmpfs /var/log, Volatile journald, swappiness=1, noatime"
-    },
-    "images": [
-      "projects/images/PolandCameraSetup-mdremoved.jpg"
     ]
   },
   {

@@ -10,6 +10,7 @@
   "startDate": "2026-05",
   "status": "Live Production",
   "stats": "Debian • Dynamic NAT • Tailscale • Reolink",
+  "featured": true,
   "primaryLink": {
     "label": "Visit Github ↗",
     "url": "https://github.com/Jay-Sick/PolandCameras"
@@ -37,6 +38,7 @@
     "Cameras & Hardware": "2x Reolink TrackMix 4K, 1x RLC-520A, RLA-PS1E PoE Switch",
     "Flash Protection": "tmpfs /var/log, Volatile journald, swappiness=1, noatime"
   },
+  "featuredOrder": 2,
   "images": [
     "projects/images/PolandCameraSetup-mdremoved.jpg"
   ]
